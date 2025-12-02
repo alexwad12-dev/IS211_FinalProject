@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Catalog</title>
+</head>
+<body>
+
+<h1>Simple Book Catalog (with SQLite)</h1>
+
+<form method="POST">
+    <label>Enter a book title:</label><br>
+    <input type="text" name="title" required>
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+{% if result %}
+    <h2>{{ result.title }}</h2>
+    <p><strong>Authors:</strong> {{ result.authors }}</p>
+    <p><strong>Page Count:</strong> {{ result.pageCount }}</p>
+    <p><strong>Categories:</strong> {{ result.categories }}</p>
+    <p><strong>Average Rating:</strong> {{ result.averageRating }}</p>
+{% endif %}
+
+<hr>
+
+<h2>Search History (Saved in Database)</h2>
+
+{% if history %}
+    <ul>
+        {% for book in history %}
+            <li>
+                <strong>{{ book.title }}</strong>
+                    — {{ book.authors }}
+                    — {{ book.pageCount }} pages
+                    — Rating: {{ book.averageRating }}
+
+                <form method="POST" action="/delete/{{ book.id }}" style="display:inline;">
+                    <button type="submit">Delete</button>
+                </form>
+</li>
+
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No books searched yet.</p>
+{% endif %}
+
+</body>
+</html>

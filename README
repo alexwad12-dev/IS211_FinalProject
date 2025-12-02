@@ -1,0 +1,7 @@
+Book Catalog – Flask + SQLite Web Application
+
+This application is a simple book catalog built with Flask, SQLAlchemy, and the Google Books API. It allows users to enter a book title, fetch information about that book from the Google Books API, display the result, and save the book to a SQLite database. Each entry includes the book’s title, authors, page count, categories, and average rating. The goal of the app is to demonstrate a basic data aggregation workflow: collecting external data, structuring it, storing it locally using a database, and presenting it in a simple web interface.
+
+When a user submits a book title, the app queries the Google Books API and returns the first matching result. The search results are displayed on the page and automatically saved into a persistent SQLite database. A running list of all previously searched books appears below the search area, allowing users to track and review their history of queries. Each saved book also has a delete button next to it, enabling users to remove individual entries from the database through a POST request to a dedicated delete route. This provides basic Create, Read, and Delete functionality.
+
+The app is intentionally minimal, with no styling or complex front-end features, so the focus remains on demonstrating backend fundamentals: form handling, HTTP requests, database operations, and template rendering. It serves as a straightforward example of how Flask can be used to integrate external APIs with server-side data storage in a clean and maintainable way.
